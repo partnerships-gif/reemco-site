@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="only light">
-<title>REEMCO | YouTube Sponsorships, London</title>
-<meta name="description" content="REEMCO matches brands with the YouTube creators their customers already watch. Founder-led from London. Terms in writing, one person on the thread, and creators never pay.">
+<title>REEMCO | Creator Partnerships Agency, London</title>
+<meta name="description" content="REEMCO is a creator partnerships agency in London. We match brands with the creators their customers already watch, agree terms in writing and manage every campaign through to launch.">
 <link rel="canonical" href="https://www.reemco.uk/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="REEMCO | YouTube Sponsorships, London">
+<meta property="og:title" content="REEMCO | Creator Partnerships Agency, London">
 <meta property="og:description" content="The right creator. The right brand. One introduction.">
 <meta property="og:url" content="https://www.reemco.uk/">
 <meta property="og:site_name" content="REEMCO">
@@ -17,7 +17,7 @@
 <meta name="google-site-verification" content="oX3qj07h5VIT3yinOOxG6gSXuAM0Nukg8GZ6veWq2Nk">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2349541F'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-style='italic' font-weight='700' font-size='36' fill='%23F5F3EC' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"REEMCO","url":"https://www.reemco.uk","email":"partnerships@reemco.uk","founder":{"@type":"Person","name":"Hussain Mohsin Qureshi"},"address":{"@type":"PostalAddress","addressLocality":"London","addressCountry":"GB"},"description":"Founder-led YouTube sponsorship agency in London, matching brands with creators across AI, software, study, science, electronics, cooking, coffee, aviation and more."}
+{"@context":"https://schema.org","@type":"Organization","name":"REEMCO","url":"https://www.reemco.uk","email":"partnerships@reemco.uk","founder":{"@type":"Person","name":"Hussain Mohsin Qureshi"},"address":{"@type":"PostalAddress","addressLocality":"London","addressCountry":"GB"},"description":"Creator partnerships agency in London, matching brands with creators across technology, software, study, science, electronics, food, coffee, aviation and more."}
 </script>
 <!--HEAD-SPLIT-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -51,7 +51,18 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:cent
   padding-top:calc(1rem + env(safe-area-inset-top,0px));padding-bottom:1rem;transition:background .4s ease,box-shadow .4s ease}
 nav.solid{background:rgba(245,243,236,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
 .logo{font-family:var(--display);font-weight:600;font-size:1.35rem;letter-spacing:.22em;text-decoration:none;color:var(--ink)}
+.logo{position:relative;display:inline-block}
 .logo span{color:var(--olive)}
+.logo .txt{background:linear-gradient(100deg,var(--ink) 0%,var(--ink) 40%,#C8A74E 50%,var(--ink) 60%,var(--ink) 100%);background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s ease-in-out infinite 1.5s}
+.logo .txt b{font-weight:600;background:linear-gradient(100deg,var(--olive) 0%,var(--olive) 40%,#D9BE6A 50%,var(--olive) 60%,var(--olive) 100%);background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s ease-in-out infinite 1.5s}
+@keyframes shine{0%,70%{background-position:100% 0}100%{background-position:-50% 0}}
+.spark{position:absolute;width:9px;height:9px;pointer-events:none;opacity:0}
+.spark::before,.spark::after{content:"";position:absolute;left:50%;top:50%;background:#C8A74E;border-radius:2px;transform:translate(-50%,-50%)}
+.spark::before{width:9px;height:1.6px}.spark::after{width:1.6px;height:9px}
+.spark.s1{right:-10px;top:-4px;animation:twinkle 7s ease-in-out infinite 2.2s}
+.spark.s2{right:30px;bottom:-5px;width:6px;height:6px;animation:twinkle 7s ease-in-out infinite 3.6s}
+.spark.s2::before{width:6px}.spark.s2::after{height:6px}
+@keyframes twinkle{0%,82%,100%{opacity:0;transform:scale(.3) rotate(0)}88%{opacity:1;transform:scale(1) rotate(45deg)}94%{opacity:0;transform:scale(.4) rotate(90deg)}}
 .nav-links{display:flex;gap:1.8rem;align-items:center}
 .nav-links a{text-decoration:none;color:var(--mist);font-size:.92rem;font-weight:500;transition:color .25s}
 .nav-links a:hover{color:var(--olive)}
@@ -76,7 +87,7 @@ h1 .script{font-family:var(--script);font-weight:400;text-transform:none;color:v
   transition:background .3s,color .3s,box-shadow .3s;will-change:transform;border:0;cursor:pointer;font-family:var(--text)}
 .btn-solid{background:var(--olive);color:var(--cream)}
 .btn-solid:hover{box-shadow:0 14px 34px rgba(73,84,31,.32)}
-.btn-line{background:rgba(251,250,244,.6);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(38,42,27,.28)}
+.btn-line{background:#FFFFFF;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(38,42,27,.22),0 6px 18px rgba(38,42,27,.08)}
 .btn-line:hover{box-shadow:inset 0 0 0 1px var(--olive);color:var(--olive)}
 .hint{position:absolute;z-index:2;left:50%;bottom:calc(1.6rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
   font-family:var(--mono);font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:var(--mist);display:flex;flex-direction:column;align-items:center;gap:.6rem}
@@ -167,7 +178,7 @@ footer a{text-decoration:none}
 footer a:hover{color:var(--olive)}
 
 @media (prefers-reduced-motion:reduce){
-  .track,.hint i{animation:none}
+  .track,.hint i,.logo .txt,.logo .txt b,.spark{animation:none}
   .tile{transition:none}
 }
 </style>
@@ -175,7 +186,7 @@ footer a:hover{color:var(--olive)}
 <body>
 <!--BODY-SPLIT-->
 <nav class="gutter" id="nav">
-  <a class="logo" href="#top">REEM<span>CO</span></a>
+  <a class="logo" href="#top" aria-label="REEMCO home"><span class="txt">REEM<b>CO</b></span><i class="spark s1"></i><i class="spark s2"></i></a>
   <div class="nav-links">
     <a href="#how">How it works</a>
     <a href="#niches">Niches</a>
@@ -189,9 +200,9 @@ footer a:hover{color:var(--olive)}
   <canvas id="glow" aria-hidden="true"></canvas>
   <canvas id="net" aria-hidden="true"></canvas>
   <div class="hero-inner">
-    <p class="eyebrow" data-fade>YouTube sponsorships · London</p>
+    <p class="eyebrow" data-fade>Creator partnerships · London</p>
     <h1 data-split>The right creator. The right brand. <span class="script">One introduction.</span></h1>
-    <p class="hero-sub" data-fade>I match brands with the YouTube creators their customers already watch, agree the terms in writing, and stay on the thread until the video is live. Brands get one person to talk to. Creators never pay a penny.</p>
+    <p class="hero-sub" data-fade>REEMCO matches brands with the creators their customers already watch, agrees every term in writing and manages the campaign until it goes live. Brands get one point of contact. Creators never pay a penny.</p>
     <div class="actions" data-fade>
       <a class="btn btn-solid magnetic" href="mailto:partnerships@reemco.uk?subject=Sponsorship%20enquiry">Start a brief</a>
       <a class="btn btn-line magnetic" href="#how">See how it works</a>
@@ -212,15 +223,15 @@ footer a:hover{color:var(--olive)}
   <div class="process">
     <div class="process-head">
       <p class="label">How it works</p>
-      <h2 data-split>From your brief to a live video, with one person on it the whole way</h2>
-      <p class="intro" data-fade>No dashboard to learn and no account team to chase. You email me, and I do the legwork.</p>
+      <h2 data-split>From brief to launch, with one team on it the whole way</h2>
+      <p class="intro" data-fade>No dashboard to learn and no chain of account managers. Send a short brief and REEMCO does the legwork.</p>
       <div class="progress" aria-hidden="true"><b id="bar"></b></div>
     </div>
     <div class="steps">
-      <div class="step" data-step><span class="n">01</span><div><h3>Tell me what you sell</h3><p>Your product, who buys it and roughly what you want to spend. A few lines in an email is plenty.</p></div></div>
-      <div class="step" data-step><span class="n">02</span><div><h3>I find who they watch</h3><p>I come back with creators whose audience matches yours, with recent views and where their viewers are, and an idea for how the video could feature you.</p></div></div>
-      <div class="step" data-step><span class="n">03</span><div><h3>Terms first, then the intro</h3><p>Price, deliverables and dates are agreed in writing before anyone is introduced. No surprises later for either side.</p></div></div>
-      <div class="step" data-step><span class="n">04</span><div><h3>I stay until it's live</h3><p>Script, draft, publish, link checks. I stay on the email thread until the video is up and both sides are happy.</p></div></div>
+      <div class="step" data-step><span class="n">01</span><div><h3>Share the brief</h3><p>The product, who buys it and a rough budget. A few lines in an email is plenty to start.</p></div></div>
+      <div class="step" data-step><span class="n">02</span><div><h3>Find who they watch</h3><p>A shortlist of creators whose audience matches yours, with recent performance, audience location and a clear idea for how the content could feature you.</p></div></div>
+      <div class="step" data-step><span class="n">03</span><div><h3>Terms first, then the intro</h3><p>Price, deliverables and dates are agreed in writing before anyone is introduced, so neither side gets surprises later.</p></div></div>
+      <div class="step" data-step><span class="n">04</span><div><h3>Managed to launch</h3><p>Brief, script, draft review, publishing and link checks. REEMCO stays on the thread until the content is live and both sides are happy.</p></div></div>
     </div>
   </div>
 </section>
@@ -228,7 +239,7 @@ footer a:hover{color:var(--olive)}
 <section id="niches" class="band gutter">
   <p class="label">Niches</p>
   <h2 data-split>Creators who teach, build, test and cook</h2>
-  <p class="intro" data-fade>These are the areas I work in most. If yours isn't listed, ask anyway. Finding the right channel is the job.</p>
+  <p class="intro" data-fade>The areas REEMCO works in most. If yours isn't listed, ask anyway. Finding the right creator is the job.</p>
   <div class="niches">
     <div class="tile"><span class="code">AIT</span><strong>AI tools</strong></div>
     <div class="tile"><span class="code">SFT</span><strong>Software and SaaS</strong></div>
@@ -243,23 +254,23 @@ footer a:hover{color:var(--olive)}
     <div class="tile"><span class="code">COF</span><strong>Coffee</strong></div>
     <div class="tile"><span class="code">AVI</span><strong>Aviation</strong></div>
     <div class="tile"><span class="code">WWK</span><strong>Woodworking</strong></div>
-    <a class="tile ask" href="mailto:partnerships@reemco.uk?subject=Sponsorship%20enquiry"><span class="code">ASK</span><strong>Your niche? Email me</strong></a>
+    <a class="tile ask" href="mailto:partnerships@reemco.uk?subject=Sponsorship%20enquiry"><span class="code">ASK</span><strong>Your niche? Get in touch</strong></a>
   </div>
-  <p class="note" data-fade>I don't work with gambling, adult content, alcohol or predatory lending, on either side. It keeps the work clean for creators, their audiences and the brands I represent.</p>
+  <p class="note" data-fade>REEMCO doesn't work with gambling, adult content, alcohol or predatory lending, on either side. It keeps the work clean for creators, their audiences and the brands we represent.</p>
 </section>
 
 <section id="creators" class="gutter">
   <p class="label">For creators</p>
-  <h2 data-split>You make the videos. I'll handle the sponsor emails.</h2>
-  <p class="intro" data-fade>If you're answering brand emails yourself, I bring you deals worth your time. You approve every one, and you never pay me anything.</p>
+  <h2 data-split>You make the content. We'll handle the sponsor emails.</h2>
+  <p class="intro" data-fade>If you're answering brand emails yourself, REEMCO brings you deals worth your time. You approve every one, and you never pay us anything.</p>
   <div class="split">
-    <div class="card"><span class="n">01</span><h3>Your rate stays your rate</h3><p>The brand pays my fee on top of what you charge. Nothing is ever taken off your quote.</p></div>
+    <div class="card"><span class="n">01</span><h3>Your rate stays your rate</h3><p>The brand pays our fee on top of what you charge. Nothing is ever taken off your quote.</p></div>
     <div class="card"><span class="n">02</span><h3>You say yes or no</h3><p>Every offer reaches you with the deliverables, dates and money stated up front. Turn down anything, for any reason. No exclusivity.</p></div>
-    <div class="card"><span class="n">03</span><h3>Paid properly</h3><p>Terms are in writing before you record, and I stay on the thread until you're paid.</p></div>
+    <div class="card"><span class="n">03</span><h3>Paid properly</h3><p>Terms are in writing before you record, and we stay on the thread until you're paid.</p></div>
   </div>
   <div class="join">
     <a class="btn btn-solid magnetic" href="mailto:partnerships@reemco.uk?subject=Joining%20the%20roster">Join the roster</a>
-    <span>Send your channel link and your niche. Already have a manager? That's fine, I'll work alongside them.</span>
+    <span>Send your channel link and your niche. Already have a manager? That's fine, we work alongside them.</span>
   </div>
 </section>
 
@@ -281,33 +292,33 @@ footer a:hover{color:var(--olive)}
     </div>
     <div>
       <p class="label">The founder</p>
-      <h2 data-split>A person, not a platform</h2>
+      <h2 data-split>Founder-led, start to finish</h2>
       <div class="letter" data-fade>
-        <p>I'm Hussain. I run REEMCO from London, and I'm the one who reads your email and answers it.</p>
-        <p>I started it because good sponsorships come down to fit, and fit needs someone who has actually watched the channel and understood the product. That's the part I do myself.</p>
+        <p>REEMCO is run by Hussain from London. Every brief is read and answered by him, not passed down a chain.</p>
+        <p>Good partnerships come down to fit, and fit needs someone who has actually watched the channel and understood the product. That part is never outsourced.</p>
       </div>
       <p class="sig">Hussain Mohsin Qureshi</p>
       <p class="role">Founder, REEMCO</p>
-      <a class="ig" href="https://instagram.com/hussainmohsinqureshi" target="_blank" rel="noopener">Instagram: @hussainmohsinqureshi</a>
+      <a class="ig" href="https://instagram.com/h.snmq" target="_blank" rel="noopener">Instagram: @h.snmq</a>
     </div>
   </div>
 </section>
 
 <section class="gutter">
-  <p class="label">How I work</p>
-  <h2 data-split>The rules I don't bend</h2>
+  <p class="label">How we work</p>
+  <h2 data-split>The rules we don't bend</h2>
   <div class="rules">
     <div class="rule" data-fade><h3>Terms in writing</h3><p>Fee, deliverables and dates are agreed on paper before any introduction.</p></div>
     <div class="rule" data-fade><h3>Private by default</h3><p>Creator details are shared only when a brand is genuinely interested, and never passed around.</p></div>
-    <div class="rule" data-fade><h3>Brand pays the fee</h3><p>My commission comes from the brand's budget. Representation shouldn't cost the creator.</p></div>
-    <div class="rule" data-fade><h3>One thread, one person</h3><p>I'm copied in from the first email to the live video. If something needs fixing, you know who to ask.</p></div>
+    <div class="rule" data-fade><h3>Brand pays the fee</h3><p>Our commission comes from the brand's budget. Representation shouldn't cost the creator.</p></div>
+    <div class="rule" data-fade><h3>One thread, one contact</h3><p>REEMCO is copied in from the first email to the live campaign. If something needs fixing, you know who to ask.</p></div>
   </div>
 </section>
 
 <section class="cta gutter" aria-label="Contact">
   <p class="label" style="justify-content:center">Start here</p>
-  <h2 data-split>Tell me what you sell. I'll find who's already watching.</h2>
-  <p class="intro" data-fade>Send your product and a rough budget, and I'll come back with matched creators, usually within a working day.</p>
+  <h2 data-split>Tell us what you sell. We'll find who's already watching.</h2>
+  <p class="intro" data-fade>Send your product and a rough budget, and we'll come back with matched creators, usually within a working day.</p>
   <div class="actions" data-fade>
     <a class="btn btn-solid magnetic" href="mailto:partnerships@reemco.uk?subject=Sponsorship%20enquiry">Email partnerships@reemco.uk</a>
     <button class="btn btn-line magnetic" id="copy" type="button">Copy address</button>
@@ -318,7 +329,7 @@ footer a:hover{color:var(--olive)}
 
 <footer class="gutter">
   <span>© 2026 REEMCO · London, United Kingdom</span>
-  <span><a href="https://instagram.com/hussainmohsinqureshi" target="_blank" rel="noopener">Instagram</a> · <a href="mailto:partnerships@reemco.uk">partnerships@reemco.uk</a></span>
+  <span><a href="https://instagram.com/h.snmq" target="_blank" rel="noopener">Instagram</a> · <a href="mailto:partnerships@reemco.uk">partnerships@reemco.uk</a></span>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
@@ -371,40 +382,33 @@ footer a:hover{color:var(--olive)}
     (function loop(){ if(heroVisible && !document.hidden) draw(); requestAnimationFrame(loop); })();
   })();
 
-  /* ---------- matching network: brands (filled) meet creators (rings) ---------- */
+  /* ---------- swimming dots: brands (filled) and creators (rings) drift like a school of fish ---------- */
   (function(){
     var c=document.getElementById('net'),x=c.getContext('2d');
     var dpr=Math.min(window.devicePixelRatio||1,small?1.5:2);
-    var W,H,nodes=[],pulses=[],mouse={x:-9999,y:-9999,on:false};
-    var count = small ? 26 : 54;
+    var W,H,dots=[],mouse={x:-9999,y:-9999};
+    var count = small ? 30 : 64;
     function size(){W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);}
-    function seed(){nodes=[];for(var i=0;i<count;i++){nodes.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,brand:i%2===0,r:i%2===0?3.2:4.2});}}
+    function seed(){dots=[];for(var i=0;i<count;i++){var d=Math.random();dots.push({x:Math.random()*W,y:Math.random()*H,a:Math.random()*6.283,sp:.25+Math.random()*.45,ph:Math.random()*100,brand:i%2===0,r:(i%2===0?2.4:3.4)*(.7+d*.6),al:.35+d*.45});}}
     size();seed();
     window.addEventListener('resize',function(){size();seed();});
-    hero.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;mouse.on=true;});
-    hero.addEventListener('pointerleave',function(){mouse.on=false;mouse.x=mouse.y=-9999;});
-    var link = small ? 110 : 150;
+    hero.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;});
+    hero.addEventListener('pointerleave',function(){mouse.x=mouse.y=-9999;});
+    var t=0;
+    function field(px,py){return Math.sin(px*.0032+t*.35)*1.3+Math.cos(py*.0041-t*.27)*1.1+Math.sin((px+py)*.0017+t*.18);}
     function frame(){
-      x.clearRect(0,0,W,H);
-      for(var i=0;i<nodes.length;i++){var n=nodes[i];
-        if(!reduce){n.x+=n.vx;n.y+=n.vy;}
-        if(n.x<-20)n.x=W+20;if(n.x>W+20)n.x=-20;if(n.y<-20)n.y=H+20;if(n.y>H+20)n.y=-20;
-        if(mouse.on){var dx=mouse.x-n.x,dy=mouse.y-n.y,d=Math.hypot(dx,dy);if(d<180&&d>1){n.x+=dx/d*.35;n.y+=dy/d*.35;}}
-      }
-      for(var i=0;i<nodes.length;i++){for(var j=i+1;j<nodes.length;j++){var a=nodes[i],b=nodes[j];
-        if(a.brand===b.brand)continue;
-        var d=Math.hypot(a.x-b.x,a.y-b.y);if(d>link)continue;
-        var near=mouse.on&&Math.hypot((a.x+b.x)/2-mouse.x,(a.y+b.y)/2-mouse.y)<170;
-        var al=(1-d/link)*(near?.55:.16);
-        x.strokeStyle='rgba(73,84,31,'+al+')';x.lineWidth=near?1.2:.8;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();
-        if(!reduce&&near&&Math.random()<.012&&pulses.length<14)pulses.push({a:a,b:b,t:0});
-      }}
-      for(var k=pulses.length-1;k>=0;k--){var p=pulses[k];p.t+=.018;if(p.t>=1){pulses.splice(k,1);continue;}
-        var px=p.a.x+(p.b.x-p.a.x)*p.t,py=p.a.y+(p.b.y-p.a.y)*p.t;
-        x.fillStyle='rgba(154,123,54,.85)';x.beginPath();x.arc(px,py,2.2,0,6.283);x.fill();}
-      for(var i=0;i<nodes.length;i++){var n=nodes[i];
-        if(n.brand){x.fillStyle='rgba(73,84,31,.55)';x.beginPath();x.arc(n.x,n.y,n.r,0,6.283);x.fill();}
-        else{x.strokeStyle='rgba(154,123,54,.65)';x.lineWidth=1.4;x.beginPath();x.arc(n.x,n.y,n.r,0,6.283);x.stroke();}
+      t+=.016;x.clearRect(0,0,W,H);
+      for(var i=0;i<dots.length;i++){var d=dots[i];
+        if(!reduce){
+          var target=field(d.x,d.y);var diff=Math.atan2(Math.sin(target-d.a),Math.cos(target-d.a));d.a+=diff*.03;
+          var wig=Math.sin(t*2+d.ph)*.35;
+          d.x+=Math.cos(d.a+wig)*d.sp;d.y+=Math.sin(d.a+wig)*d.sp;
+          var dx=d.x-mouse.x,dy=d.y-mouse.y,dist=Math.hypot(dx,dy);
+          if(dist<140&&dist>1){var f=(140-dist)/140;d.x+=dx/dist*f*2.2;d.y+=dy/dist*f*2.2;d.a=Math.atan2(dy,dx);}
+          if(d.x<-20)d.x=W+20;if(d.x>W+20)d.x=-20;if(d.y<-20)d.y=H+20;if(d.y>H+20)d.y=-20;
+        }
+        if(d.brand){x.fillStyle='rgba(73,84,31,'+(d.al*.8)+')';x.beginPath();x.arc(d.x,d.y,d.r,0,6.283);x.fill();}
+        else{x.strokeStyle='rgba(154,123,54,'+d.al+')';x.lineWidth=1.3;x.beginPath();x.arc(d.x,d.y,d.r,0,6.283);x.stroke();}
       }
     }
     if(reduce){frame();return;}
@@ -455,19 +459,19 @@ footer a:hover{color:var(--olive)}
         var s=new SplitText(h,{type:'lines',mask:'lines',linesClass:'line'});
         var inHero=h.closest('.hero');
         gsap.from(s.lines,{yPercent:110,duration:1.05,ease:'expo.out',stagger:.09,delay:inHero?.15:0,
-          scrollTrigger:inHero?null:{trigger:h,start:'top 85%'}});
+          scrollTrigger:inHero?null:{trigger:h,start:'top 85%',end:'bottom 10%',toggleActions:'play reverse play reverse'}});
       });
     }
     document.querySelectorAll('[data-fade]').forEach(function(el){
       var inHero=el.closest('.hero');
-      gsap.from(el,{y:24,opacity:0,duration:1,ease:'power3.out',delay:inHero?.55:0,scrollTrigger:inHero?null:{trigger:el,start:'top 88%'}});
+      gsap.from(el,{y:24,opacity:0,duration:1,ease:'power3.out',delay:inHero?.55:0,scrollTrigger:inHero?null:{trigger:el,start:'top 88%',end:'bottom 8%',toggleActions:'play reverse play reverse'}});
     });
     gsap.utils.toArray('[data-step]').forEach(function(s){
-      gsap.from(s,{y:40,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:s,start:'top 85%'}});
+      gsap.from(s,{y:40,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:s,start:'top 85%',end:'bottom 10%',toggleActions:'play reverse play reverse'}});
     });
     gsap.to('#bar',{width:'100%',ease:'none',scrollTrigger:{trigger:'.steps',start:'top 70%',end:'bottom 60%',scrub:true}});
-    gsap.from('.tile',{y:30,opacity:0,duration:.8,ease:'power3.out',stagger:{each:.04,from:'start'},scrollTrigger:{trigger:'.niches',start:'top 85%'}});
-    gsap.from('.card',{y:30,opacity:0,duration:.8,ease:'power3.out',stagger:.1,scrollTrigger:{trigger:'.split',start:'top 85%'}});
+    gsap.from('.tile',{y:30,opacity:0,duration:.8,ease:'power3.out',stagger:{each:.04,from:'start'},scrollTrigger:{trigger:'.niches',start:'top 85%',end:'bottom 10%',toggleActions:'play reverse play reverse'}});
+    gsap.from('.card',{y:30,opacity:0,duration:.8,ease:'power3.out',stagger:.1,scrollTrigger:{trigger:'.split',start:'top 85%',end:'bottom 10%',toggleActions:'play reverse play reverse'}});
     gsap.to('.hero-inner',{yPercent:-12,opacity:.35,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
     ScrollTrigger.refresh();
   }
