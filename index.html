@@ -50,6 +50,7 @@ a{color:inherit}
 nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
   padding-top:calc(1rem + env(safe-area-inset-top,0px));padding-bottom:1rem;transition:background .4s ease,box-shadow .4s ease}
 nav.solid{background:rgba(245,243,236,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+@media(max-width:900px),(hover:none){nav.solid{background:rgba(245,243,236,.95);backdrop-filter:none;-webkit-backdrop-filter:none}}
 .logo{font-family:var(--display);font-weight:600;font-size:1.35rem;letter-spacing:.22em;text-decoration:none;color:var(--ink)}
 .logo{position:relative;display:inline-block}
 .logo span{color:var(--olive)}
@@ -81,7 +82,12 @@ nav.solid{background:rgba(245,243,236,.82);backdrop-filter:blur(14px);-webkit-ba
 .rotator .win span{display:block;line-height:1.5em;transition:transform .7s cubic-bezier(.77,0,.18,1)}
 /* card stack */
 .stage{position:relative;z-index:2;height:min(560px,62vh);perspective:1200px}
-.layer{position:absolute;will-change:transform}
+.layer{position:absolute;will-change:transform;backface-visibility:hidden}
+.float{will-change:transform}
+.flow{will-change:transform;contain:strict}
+.vcard,.chip,.brand-pill{contain:layout paint}
+.hero.paused .float,.hero.paused .flow path,.hero.paused .rotator .dot,.marquee.paused .track{animation-play-state:paused}
+.track{will-change:transform}
 .float{animation:bob var(--dur,7s) ease-in-out infinite alternate;animation-delay:var(--del,0s)}
 @keyframes bob{from{transform:translateY(-8px) rotate(var(--rot,0deg))}to{transform:translateY(10px) rotate(calc(var(--rot,0deg) + 1.2deg))}}
 .vcard{width:clamp(190px,17vw,250px);background:#FFFFFF;border-radius:16px;padding:10px 10px 14px;box-shadow:0 24px 60px rgba(38,42,27,.14),0 2px 6px rgba(38,42,27,.06);border:1px solid rgba(38,42,27,.06)}
@@ -398,11 +404,12 @@ footer a:hover{color:var(--olive)}
   var small = window.matchMedia('(max-width: 720px)').matches;
   var hero = document.getElementById('top');
   var heroVisible = true;
-  new IntersectionObserver(function(e){ heroVisible = e[0].isIntersecting; }).observe(hero);
+  new IntersectionObserver(function(e){ heroVisible = e[0].isIntersecting; hero.classList.toggle('paused',!heroVisible); }).observe(hero);
+  var mq=document.querySelector('.marquee'); if(mq) new IntersectionObserver(function(e){ mq.classList.toggle('paused',!e[0].isIntersecting); }).observe(mq);
 
   /* ---------- nav background after hero ---------- */
   var nav = document.getElementById('nav');
-  function navState(){ nav.classList.toggle('solid', window.scrollY > 40); }
+  var solid=null; function navState(){ var v=window.scrollY>40; if(v!==solid){solid=v; nav.classList.toggle('solid',v);} }
   window.addEventListener('scroll', navState, {passive:true}); navState();
 
   /* ---------- hero: floating cards with depth parallax, rotating niche word ---------- */
@@ -410,12 +417,18 @@ footer a:hover{color:var(--olive)}
     var layers=[].slice.call(document.querySelectorAll('#stage .layer'));
     var tx=0,ty=0,cx=0,cy=0;
     if(!reduce && window.matchMedia('(hover:hover)').matches){
-      hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();
-        tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5;});
-      hero.addEventListener('pointerleave',function(){tx=ty=0;});
-      (function loop(){ if(heroVisible){cx+=(tx-cx)*.07;cy+=(ty-cy)*.07;
-        layers.forEach(function(l){var d=+l.dataset.depth;l.style.transform='translate3d('+(-cx*d)+'px,'+(-cy*d)+'px,0)';});}
-        requestAnimationFrame(loop);})();
+      var running=false, rect=null, depths=layers.map(function(l){return +l.dataset.depth;});
+      function measure(){rect=hero.getBoundingClientRect();}
+      window.addEventListener('resize',measure,{passive:true});window.addEventListener('scroll',function(){rect=null;},{passive:true});
+      function tick(){
+        cx+=(tx-cx)*.07;cy+=(ty-cy)*.07;
+        for(var i=0;i<layers.length;i++){layers[i].style.transform='translate3d('+(-cx*depths[i]).toFixed(2)+'px,'+(-cy*depths[i]).toFixed(2)+'px,0)';}
+        if(Math.abs(tx-cx)>.0005||Math.abs(ty-cy)>.0005){requestAnimationFrame(tick);}else{running=false;}
+      }
+      function wake(){if(!running&&heroVisible){running=true;requestAnimationFrame(tick);}}
+      hero.addEventListener('pointermove',function(e){if(!rect)measure();
+        tx=(e.clientX-rect.left)/rect.width-.5;ty=(e.clientY-rect.top)/rect.height-.5;wake();},{passive:true});
+      hero.addEventListener('pointerleave',function(){tx=ty=0;wake();});
     }
     var w=document.getElementById('words');
     if(w && !reduce){var n=w.innerHTML.split('<br>').length,i=0;
