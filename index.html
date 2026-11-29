@@ -84,9 +84,9 @@ h1 .script{font-family:var(--script);font-weight:400;text-transform:none;color:v
 .hero-sub{margin-top:1.7rem;max-width:50ch;color:var(--mist);font-size:clamp(1.02rem,1.5vw,1.2rem)}
 .actions{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:2.4rem}
 .btn{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;font-weight:700;font-size:1rem;padding:.95rem 1.7rem;border-radius:999px;
-  transition:background .3s,color .3s,box-shadow .3s;will-change:transform;border:0;cursor:pointer;font-family:var(--text)}
+  transition:background .3s,color .3s,box-shadow .3s;border:0;cursor:pointer;font-family:var(--text)}
 .btn-solid{background:var(--olive);color:var(--cream)}
-.btn-solid:hover{box-shadow:0 14px 34px rgba(73,84,31,.32)}
+.btn-solid:hover{background:#3E4819;box-shadow:0 10px 26px rgba(73,84,31,.28)}
 .btn-line{background:#FFFFFF;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(38,42,27,.22),0 6px 18px rgba(38,42,27,.08)}
 .btn-line:hover{box-shadow:inset 0 0 0 1px var(--olive);color:var(--olive)}
 .hint{position:absolute;z-index:2;left:50%;bottom:calc(1.6rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
@@ -126,10 +126,10 @@ h2{font-family:var(--display);font-weight:500;text-transform:uppercase;font-size
 .band{background:var(--cream-2)}
 .niches{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:.9rem;margin-top:3rem;perspective:900px}
 .tile{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.5rem 1.3rem 1.4rem;min-height:132px;
-  display:flex;flex-direction:column;justify-content:space-between;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .4s;overflow:hidden;text-decoration:none;color:var(--ink)}
+  display:flex;flex-direction:column;justify-content:space-between;transition:translate .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease,border-color .35s ease;overflow:hidden;text-decoration:none;color:var(--ink)}
 .tile::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(95,110,42,.16),transparent 60%);opacity:0;transition:opacity .4s}
 .tile:hover::before{opacity:1}
-.tile:hover{box-shadow:0 18px 40px rgba(38,42,27,.10)}
+.tile:hover{translate:0 -4px;box-shadow:0 14px 30px rgba(38,42,27,.09);border-color:rgba(73,84,31,.35)}
 .tile .code{font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;color:var(--brass);position:relative}
 .tile strong{font-size:1.08rem;font-weight:700;position:relative;line-height:1.3}
 .tile.ask{background:var(--olive);color:var(--cream);border-color:var(--olive)}
@@ -180,6 +180,7 @@ footer a:hover{color:var(--olive)}
 @media (prefers-reduced-motion:reduce){
   .track,.hint i,.logo .txt,.logo .txt b,.spark{animation:none}
   .tile{transition:none}
+  .tile:hover{translate:none}
 }
 </style>
 </head>
@@ -204,8 +205,8 @@ footer a:hover{color:var(--olive)}
     <h1 data-split>The right creator. The right brand. <span class="script">One introduction.</span></h1>
     <p class="hero-sub" data-fade>REEMCO matches brands with the creators their customers already watch, agrees every term in writing and manages the campaign until it goes live. Brands get one point of contact. Creators never pay a penny.</p>
     <div class="actions" data-fade>
-      <a class="btn btn-solid magnetic" href="mailto:partnerships@reemco.uk?subject=Sponsorship%20enquiry">Start a brief</a>
-      <a class="btn btn-line magnetic" href="#how">See how it works</a>
+      <a class="btn btn-solid" href="mailto:partnerships@reemco.uk?subject=Sponsorship%20enquiry">Start a brief</a>
+      <a class="btn btn-line" href="#how">See how it works</a>
     </div>
   </div>
   <div class="hint" aria-hidden="true">Scroll<i></i></div>
@@ -269,7 +270,7 @@ footer a:hover{color:var(--olive)}
     <div class="card"><span class="n">03</span><h3>Paid properly</h3><p>Terms are in writing before you record, and we stay on the thread until you're paid.</p></div>
   </div>
   <div class="join">
-    <a class="btn btn-solid magnetic" href="mailto:partnerships@reemco.uk?subject=Joining%20the%20roster">Join the roster</a>
+    <a class="btn btn-solid" href="mailto:partnerships@reemco.uk?subject=Joining%20the%20roster">Join the roster</a>
     <span>Send your channel link and your niche. Already have a manager? That's fine, we work alongside them.</span>
   </div>
 </section>
@@ -320,8 +321,8 @@ footer a:hover{color:var(--olive)}
   <h2 data-split>Tell us what you sell. We'll find who's already watching.</h2>
   <p class="intro" data-fade>Send your product and a rough budget, and we'll come back with matched creators, usually within a working day.</p>
   <div class="actions" data-fade>
-    <a class="btn btn-solid magnetic" href="mailto:partnerships@reemco.uk?subject=Sponsorship%20enquiry">Email partnerships@reemco.uk</a>
-    <button class="btn btn-line magnetic" id="copy" type="button">Copy address</button>
+    <a class="btn btn-solid" href="mailto:partnerships@reemco.uk?subject=Sponsorship%20enquiry">Email partnerships@reemco.uk</a>
+    <button class="btn btn-line" id="copy" type="button">Copy address</button>
   </div>
   <span class="mail">partnerships@reemco.uk</span>
 </section>
@@ -382,50 +383,46 @@ footer a:hover{color:var(--olive)}
     (function loop(){ if(heroVisible && !document.hidden) draw(); requestAnimationFrame(loop); })();
   })();
 
-  /* ---------- swimming dots: brands (filled) and creators (rings) drift like a school of fish ---------- */
+  /* ---------- silk lines: thin flowing threads that bend softly around the cursor ---------- */
   (function(){
     var c=document.getElementById('net'),x=c.getContext('2d');
     var dpr=Math.min(window.devicePixelRatio||1,small?1.5:2);
-    var W,H,dots=[],mouse={x:-9999,y:-9999};
-    var count = small ? 30 : 64;
+    var W,H,mx=-9999,my=-9999,tmx=-9999,tmy=-9999,t=0;
+    var LINES = small ? 14 : 24;
     function size(){W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);}
-    function seed(){dots=[];for(var i=0;i<count;i++){var d=Math.random();dots.push({x:Math.random()*W,y:Math.random()*H,a:Math.random()*6.283,sp:.25+Math.random()*.45,ph:Math.random()*100,brand:i%2===0,r:(i%2===0?2.4:3.4)*(.7+d*.6),al:.35+d*.45});}}
-    size();seed();
-    window.addEventListener('resize',function(){size();seed();});
-    hero.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;});
-    hero.addEventListener('pointerleave',function(){mouse.x=mouse.y=-9999;});
-    var t=0;
-    function field(px,py){return Math.sin(px*.0032+t*.35)*1.3+Math.cos(py*.0041-t*.27)*1.1+Math.sin((px+py)*.0017+t*.18);}
+    size();window.addEventListener('resize',size);
+    hero.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();tmx=e.clientX-r.left;tmy=e.clientY-r.top;});
+    hero.addEventListener('pointerleave',function(){tmx=tmy=-9999;});
     function frame(){
-      t+=.016;x.clearRect(0,0,W,H);
-      for(var i=0;i<dots.length;i++){var d=dots[i];
-        if(!reduce){
-          var target=field(d.x,d.y);var diff=Math.atan2(Math.sin(target-d.a),Math.cos(target-d.a));d.a+=diff*.03;
-          var wig=Math.sin(t*2+d.ph)*.35;
-          d.x+=Math.cos(d.a+wig)*d.sp;d.y+=Math.sin(d.a+wig)*d.sp;
-          var dx=d.x-mouse.x,dy=d.y-mouse.y,dist=Math.hypot(dx,dy);
-          if(dist<140&&dist>1){var f=(140-dist)/140;d.x+=dx/dist*f*2.2;d.y+=dy/dist*f*2.2;d.a=Math.atan2(dy,dx);}
-          if(d.x<-20)d.x=W+20;if(d.x>W+20)d.x=-20;if(d.y<-20)d.y=H+20;if(d.y>H+20)d.y=-20;
+      t+=.006;
+      if(tmx<-999){mx+=(-9999-mx)*.02;my+=(-9999-my)*.02;}else{ if(mx<-999){mx=tmx;my=tmy;} mx+=(tmx-mx)*.06;my+=(tmy-my)*.06;}
+      x.clearRect(0,0,W,H);
+      var top=H*(small?.58:.42), span=H*(small?.36:.5), step=small?14:10;
+      for(var i=0;i<LINES;i++){
+        var k=i/(LINES-1), base=top+k*span;
+        var amp=18+k*26, freq=.0018+k*.0006, ph=i*.35;
+        var g=x.createLinearGradient(0,0,W,0);
+        var col=i%3===0?'154,123,54':'73,84,31', al=.10+.16*Math.sin(k*3.14);
+        g.addColorStop(0,'rgba('+col+',0)');g.addColorStop(.25,'rgba('+col+','+al+')');g.addColorStop(.8,'rgba('+col+','+(al*1.2)+')');g.addColorStop(1,'rgba('+col+',0)');
+        x.strokeStyle=g;x.lineWidth=i%3===0?1.1:.8;x.beginPath();
+        for(var px=-20;px<=W+20;px+=step){
+          var y=base+Math.sin(px*freq+t*1.4+ph)*amp+Math.sin(px*freq*2.3-t*.9+ph*1.7)*amp*.35;
+          var dx=px-mx,dy=y-my,d2=dx*dx+dy*dy;
+          y+= (dy>=0?1:-1)*46*Math.exp(-d2/(2*120*120));
+          if(px===-20)x.moveTo(px,y);else x.lineTo(px,y);
         }
-        if(d.brand){x.fillStyle='rgba(73,84,31,'+(d.al*.8)+')';x.beginPath();x.arc(d.x,d.y,d.r,0,6.283);x.fill();}
-        else{x.strokeStyle='rgba(154,123,54,'+d.al+')';x.lineWidth=1.3;x.beginPath();x.arc(d.x,d.y,d.r,0,6.283);x.stroke();}
+        x.stroke();
       }
     }
     if(reduce){frame();return;}
     (function loop(){ if(heroVisible && !document.hidden) frame(); requestAnimationFrame(loop); })();
   })();
 
-  /* ---------- tilt + glow on niche tiles ---------- */
-  if(!reduce && window.matchMedia('(hover:hover)').matches){
-    document.querySelectorAll('.tile').forEach(function(t){
-      t.addEventListener('pointermove',function(e){var r=t.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
-        t.style.setProperty('--mx',px*100+'%');t.style.setProperty('--my',py*100+'%');
-        t.style.transform='rotateX('+((.5-py)*8)+'deg) rotateY('+((px-.5)*10)+'deg) translateZ(0)';});
-      t.addEventListener('pointerleave',function(){t.style.transform='';});
-    });
-    document.querySelectorAll('.magnetic').forEach(function(m){
-      m.addEventListener('pointermove',function(e){var r=m.getBoundingClientRect();m.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18)+'px,'+((e.clientY-r.top-r.height/2)*.28)+'px)';});
-      m.addEventListener('pointerleave',function(){m.style.transform='';});
+  /* ---------- soft glow that follows the cursor inside a niche tile ---------- */
+  if(window.matchMedia('(hover:hover)').matches){
+    document.querySelectorAll('.tile').forEach(function(tile){
+      tile.addEventListener('pointermove',function(e){var r=tile.getBoundingClientRect();
+        tile.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');tile.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');});
     });
   }
 
@@ -470,8 +467,8 @@ footer a:hover{color:var(--olive)}
       gsap.from(s,{y:40,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:s,start:'top 85%',end:'bottom 10%',toggleActions:'play reverse play reverse'}});
     });
     gsap.to('#bar',{width:'100%',ease:'none',scrollTrigger:{trigger:'.steps',start:'top 70%',end:'bottom 60%',scrub:true}});
-    gsap.from('.tile',{y:30,opacity:0,duration:.8,ease:'power3.out',stagger:{each:.04,from:'start'},scrollTrigger:{trigger:'.niches',start:'top 85%',end:'bottom 10%',toggleActions:'play reverse play reverse'}});
-    gsap.from('.card',{y:30,opacity:0,duration:.8,ease:'power3.out',stagger:.1,scrollTrigger:{trigger:'.split',start:'top 85%',end:'bottom 10%',toggleActions:'play reverse play reverse'}});
+    gsap.from('.tile',{autoAlpha:0,duration:.8,ease:'power3.out',stagger:{each:.04,from:'start'},scrollTrigger:{trigger:'.niches',start:'top 85%',end:'bottom 10%',toggleActions:'play reverse play reverse'}});
+    gsap.from('.card',{autoAlpha:0,duration:.8,ease:'power3.out',stagger:.1,scrollTrigger:{trigger:'.split',start:'top 85%',end:'bottom 10%',toggleActions:'play reverse play reverse'}});
     gsap.to('.hero-inner',{yPercent:-12,opacity:.35,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
     ScrollTrigger.refresh();
   }
