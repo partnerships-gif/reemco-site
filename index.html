@@ -71,17 +71,8 @@ nav.solid{background:rgba(245,243,236,.82);backdrop-filter:blur(14px);-webkit-ba
 @media(max-width:720px){.nav-links a:not(.pill){display:none}}
 
 /* hero */
-.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(1.5rem,4vw,4rem);overflow:hidden;
+.hero{background:radial-gradient(60% 55% at 85% 20%,rgba(216,227,180,.45),transparent 70%),radial-gradient(45% 45% at 0% 100%,rgba(154,123,54,.10),transparent 70%),var(--cream);position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(1.5rem,4vw,4rem);overflow:hidden;
   padding-top:calc(7rem + env(safe-area-inset-top,0px));padding-bottom:4.5rem}
-.blobs{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.blobs i{position:absolute;border-radius:50%;opacity:.6;will-change:transform}
-.blobs .b1{width:46vw;height:46vw;right:-8vw;top:-12vw;background:radial-gradient(circle,rgba(95,110,42,.42),transparent 65%);animation:drift1 22s ease-in-out infinite alternate}
-.blobs .b2{width:40vw;height:40vw;left:-12vw;bottom:-16vw;background:radial-gradient(circle,rgba(154,123,54,.34),transparent 65%);animation:drift2 26s ease-in-out infinite alternate}
-.blobs .b3{width:26vw;height:26vw;left:42%;top:30%;background:radial-gradient(circle,rgba(216,227,180,.7),transparent 65%);animation:drift3 18s ease-in-out infinite alternate}
-.spot{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(420px circle at var(--sx,-999px) var(--sy,-999px),rgba(255,255,255,.55),transparent 60%);transition:opacity .4s}
-@keyframes drift1{to{transform:translate(-6vw,8vw) scale(1.08)}}
-@keyframes drift2{to{transform:translate(8vw,-6vw) scale(1.1)}}
-@keyframes drift3{to{transform:translate(-10vw,6vw) scale(.9)}}
 .hero-inner{position:relative;z-index:2;max-width:760px}
 .rotator{margin-top:1.4rem;font-family:var(--mono);font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mist);display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
 .rotator .dot{width:8px;height:8px;border-radius:50%;background:#7C9A2E;box-shadow:0 0 0 0 rgba(124,154,46,.5);animation:ping 2s ease-out infinite}
@@ -115,14 +106,15 @@ nav.solid{background:rgba(245,243,236,.82);backdrop-filter:blur(14px);-webkit-ba
 @media(max-width:900px){
   .hero{grid-template-columns:1fr;align-content:start;gap:1rem;padding-bottom:3rem;min-height:auto}
   .stage{height:360px;margin-top:.5rem}
-  .eyebrow{letter-spacing:.18em;font-size:.72rem}
+  .eyebrow,.label{letter-spacing:.14em;font-size:.68rem}
   .rotator{font-size:.74rem;letter-spacing:.1em}
   .actions .btn{flex:1 1 auto;justify-content:center}
   .vcard{width:168px;padding:8px 8px 11px}
   .play{width:30px;height:30px;margin:-15px 0 0 -15px}.play::before{left:12px;top:8px;border-left-width:10px;border-top-width:7px;border-bottom-width:7px}
 }
-.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:var(--brass);display:flex;align-items:center;gap:.9rem;margin-bottom:1.5rem}
-.eyebrow::before{content:"";width:2.4rem;height:1px;background:var(--brass)}
+.eyebrow,.label{font-family:var(--mono);font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--olive);display:inline-flex;align-items:center;gap:.6rem;background:rgba(255,255,255,.75);border:1px solid rgba(73,84,31,.16);border-radius:999px;padding:.45rem .95rem .45rem .75rem;box-shadow:0 4px 14px rgba(38,42,27,.05)}
+.eyebrow{margin-bottom:1.5rem}
+.eyebrow::before,.label::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--brass);box-shadow:0 0 0 3px rgba(154,123,54,.18)}
 h1{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:clamp(2.6rem,6.4vw,5.6rem);line-height:1.02;letter-spacing:.01em;max-width:14ch;text-wrap:balance}
 h1 .script{font-family:var(--script);font-weight:400;text-transform:none;color:var(--olive-2);font-size:.92em;letter-spacing:0;display:inline-block}
 .hero-sub{margin-top:1.7rem;max-width:50ch;color:var(--mist);font-size:clamp(1.02rem,1.5vw,1.2rem)}
@@ -144,8 +136,7 @@ h1 .script{font-family:var(--script);font-weight:400;text-transform:none;color:v
 
 /* sections */
 section{padding-top:clamp(5rem,10vw,8rem);padding-bottom:clamp(5rem,10vw,8rem)}
-.label{font-family:var(--mono);font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:var(--brass);display:flex;align-items:center;gap:.9rem;margin-bottom:1.1rem}
-.label::before{content:"";width:2.4rem;height:1px;background:var(--brass)}
+.label{margin-bottom:1.2rem}
 h2{font-family:var(--display);font-weight:500;text-transform:uppercase;font-size:clamp(1.9rem,4.6vw,3.3rem);line-height:1.08;letter-spacing:.015em;max-width:22ch;text-wrap:balance}
 .intro{margin-top:1.1rem;color:var(--mist);max-width:56ch;font-size:1.06rem}
 .line-mask{overflow:hidden;display:block}
@@ -171,6 +162,11 @@ h2{font-family:var(--display);font-weight:500;text-transform:uppercase;font-size
 .tile:hover::before{opacity:1}
 .tile:hover{translate:0 -4px;box-shadow:0 14px 30px rgba(38,42,27,.09);border-color:rgba(73,84,31,.35)}
 .tile .code{font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;color:var(--brass);position:relative}
+.tile .ic{position:absolute;right:1rem;top:1rem;width:46px;height:46px;fill:none;stroke:var(--olive);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.55;transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .4s}
+.tile:hover .ic{transform:translateY(-3px) rotate(-6deg) scale(1.06);opacity:.9}
+.tile.ask .ic{stroke:var(--cream);opacity:.8}
+.tile.ask:hover .ic{transform:translateX(4px)}
+@media(max-width:520px){.tile .ic{width:34px;height:34px;right:.8rem;top:.8rem}}
 .tile strong{font-size:1.08rem;font-weight:700;position:relative;line-height:1.3}
 .tile.ask{background:var(--olive);color:var(--cream);border-color:var(--olive)}
 .tile.ask .code{color:#E6DCB8}
@@ -217,10 +213,8 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;paddin
 footer a{text-decoration:none}
 footer a:hover{color:var(--olive)}
 
-.float,.blobs i,.rotator .dot{}
-@media (prefers-reduced-motion:reduce){
-  .float,.blobs i,.rotator .dot{animation:none}
-  .track,.logo .txt,.logo .txt b,.spark{animation:none}
+.float,@media (prefers-reduced-motion:reduce){
+  .float,  .track,.logo .txt,.logo .txt b,.spark{animation:none}
   .tile{transition:none}
   .tile:hover{translate:none}
 }
@@ -240,8 +234,6 @@ footer a:hover{color:var(--olive)}
 </nav>
 
 <header class="hero gutter" id="top">
-  <div class="blobs" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
-  <div class="spot" id="spot" aria-hidden="true"></div>
   <div class="hero-inner">
     <p class="eyebrow" data-fade>Creator partnerships · London</p>
     <h1 data-split>The right creator. The right brand. <span class="script">One introduction.</span></h1>
@@ -292,20 +284,20 @@ footer a:hover{color:var(--olive)}
   <h2 data-split>Creators who teach, build, test and cook</h2>
   <p class="intro" data-fade>The areas REEMCO works in most. If yours isn't listed, ask anyway. Finding the right creator is the job.</p>
   <div class="niches">
-    <div class="tile"><span class="code">AIT</span><strong>AI tools</strong></div>
-    <div class="tile"><span class="code">SFT</span><strong>Software and SaaS</strong></div>
-    <div class="tile"><span class="code">STU</span><strong>Study and productivity</strong></div>
-    <div class="tile"><span class="code">LNG</span><strong>Language learning</strong></div>
-    <div class="tile"><span class="code">PRV</span><strong>Privacy and security</strong></div>
-    <div class="tile"><span class="code">TEC</span><strong>Technology</strong></div>
-    <div class="tile"><span class="code">SCI</span><strong>Science and engineering</strong></div>
-    <div class="tile"><span class="code">ELE</span><strong>Electronics and making</strong></div>
-    <div class="tile"><span class="code">CHM</span><strong>Chemistry</strong></div>
-    <div class="tile"><span class="code">CUL</span><strong>Cooking</strong></div>
-    <div class="tile"><span class="code">COF</span><strong>Coffee</strong></div>
-    <div class="tile"><span class="code">AVI</span><strong>Aviation</strong></div>
-    <div class="tile"><span class="code">WWK</span><strong>Woodworking</strong></div>
-    <a class="tile ask" href="mailto:partnerships@reemco.uk?subject=Sponsorship%20enquiry"><span class="code">ASK</span><strong>Your niche? Get in touch</strong></a>
+    <div class="tile"><span class="code">AIT</span><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path d="M38 30l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/></svg><strong>AI tools</strong></div>
+    <div class="tile"><span class="code">SFT</span><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="28" rx="4"/><path d="M6 16h36"/><path d="M19 23l-4 4 4 4M29 23l4 4-4 4M25 22l-2 10"/></svg><strong>Software and SaaS</strong></div>
+    <div class="tile"><span class="code">STU</span><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 14c-5-4-11-4-17-3v24c6-1 12-1 17 3 5-4 11-4 17-3V11c-6-1-12-1-17 3z"/><path d="M24 14v24"/></svg><strong>Study and productivity</strong></div>
+    <div class="tile"><span class="code">LNG</span><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 10h22a3 3 0 013 3v10a3 3 0 01-3 3H16l-6 5v-5H7a3 3 0 01-3-3V13a3 3 0 013-3z"/><path d="M36 20h5a3 3 0 013 3v9a3 3 0 01-3 3h-2v4l-5-4h-8a3 3 0 01-3-3v-3"/></svg><strong>Language learning</strong></div>
+    <div class="tile"><span class="code">PRV</span><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l15 6v10c0 10-7 18-15 21C16 39 9 31 9 21V11z"/><rect x="18" y="21" width="12" height="9" rx="2"/><path d="M20 21v-3a4 4 0 018 0v3"/></svg><strong>Privacy and security</strong></div>
+    <div class="tile"><span class="code">TEC</span><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="10" width="30" height="20" rx="3"/><path d="M4 36h40l-3 4H7z"/></svg><strong>Technology</strong></div>
+    <div class="tile"><span class="code">SCI</span><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="3"/><ellipse cx="24" cy="24" rx="18" ry="7"/><ellipse cx="24" cy="24" rx="18" ry="7" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="18" ry="7" transform="rotate(120 24 24)"/></svg><strong>Science and engineering</strong></div>
+    <div class="tile"><span class="code">ELE</span><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="14" width="20" height="20" rx="3"/><path d="M19 14V7M24 14V7M29 14V7M19 41v-7M24 41v-7M29 41v-7M14 19H7M14 24H7M14 29H7M41 19h-7M41 24h-7M41 29h-7"/></svg><strong>Electronics and making</strong></div>
+    <div class="tile"><span class="code">CHM</span><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M19 6h10M21 6v13L10 38a3 3 0 002.6 4.5h22.8A3 3 0 0038 38L27 19V6"/><path d="M14 31h20"/><circle cx="21" cy="36" r="1.5"/><circle cx="28" cy="34" r="1"/></svg><strong>Chemistry</strong></div>
+    <div class="tile"><span class="code">CUL</span><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="27" r="12"/><path d="M32 27h12"/><path d="M15 13c0-3 3-3 3-6M22 13c0-3 3-3 3-6"/></svg><strong>Cooking</strong></div>
+    <div class="tile"><span class="code">COF</span><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 18h26v10a10 10 0 01-10 10h-6A10 10 0 019 28z"/><path d="M35 21h3a5 5 0 010 10h-3"/><path d="M17 6c-2 3 2 5 0 8M24 6c-2 3 2 5 0 8"/><path d="M6 43h32"/></svg><strong>Coffee</strong></div>
+    <div class="tile"><span class="code">AVI</span><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M42 10c-2-2-5-1-7 1l-6 6-17-5-4 4 13 8-6 7-5-1-3 3 7 3 3 7 3-3-1-5 7-6 8 13 4-4-5-17 6-6c2-2 3-5 1-7z"/></svg><strong>Aviation</strong></div>
+    <div class="tile"><span class="code">WWK</span><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 34l22-22 8 8-22 22H6z"/><path d="M28 12l4-4 8 8-4 4"/><path d="M12 36l2 2M16 32l2 2M20 28l2 2M24 24l2 2"/></svg><strong>Woodworking</strong></div>
+    <a class="tile ask" href="mailto:partnerships@reemco.uk?subject=Sponsorship%20enquiry"><span class="code">ASK</span><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 24h26M28 16l8 8-8 8"/></svg><strong>Your niche? Get in touch</strong></a>
   </div>
   <p class="note" data-fade>REEMCO doesn't work with gambling, adult content, alcohol or predatory lending, on either side. It keeps the work clean for creators, their audiences and the brands we represent.</p>
 </section>
@@ -367,7 +359,7 @@ footer a:hover{color:var(--olive)}
 </section>
 
 <section class="cta gutter" aria-label="Contact">
-  <p class="label" style="justify-content:center">Start here</p>
+  <p class="label">Start here</p>
   <h2 data-split>Tell us what you sell. We'll find who's already watching.</h2>
   <p class="intro" data-fade>Send your product and a rough budget, and we'll come back with matched creators, usually within a working day.</p>
   <div class="actions" data-fade>
@@ -400,16 +392,14 @@ footer a:hover{color:var(--olive)}
   function navState(){ nav.classList.toggle('solid', window.scrollY > 40); }
   window.addEventListener('scroll', navState, {passive:true}); navState();
 
-  /* ---------- hero: floating cards with depth parallax, soft spotlight, rotating niche word ---------- */
+  /* ---------- hero: floating cards with depth parallax, rotating niche word ---------- */
   (function(){
     var layers=[].slice.call(document.querySelectorAll('#stage .layer'));
-    var spot=document.getElementById('spot');
     var tx=0,ty=0,cx=0,cy=0;
     if(!reduce && window.matchMedia('(hover:hover)').matches){
       hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();
-        tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5;
-        spot.style.setProperty('--sx',(e.clientX-r.left)+'px');spot.style.setProperty('--sy',(e.clientY-r.top)+'px');});
-      hero.addEventListener('pointerleave',function(){tx=ty=0;spot.style.setProperty('--sx','-999px');});
+        tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5;});
+      hero.addEventListener('pointerleave',function(){tx=ty=0;});
       (function loop(){ if(heroVisible){cx+=(tx-cx)*.07;cy+=(ty-cy)*.07;
         layers.forEach(function(l){var d=+l.dataset.depth;l.style.transform='translate3d('+(-cx*d)+'px,'+(-cy*d)+'px,0)';});}
         requestAnimationFrame(loop);})();
